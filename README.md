@@ -6,3 +6,4 @@ et d'activer **GitHub Pages** (Settings › Pages › Deploy from a branch › `
 - `index.html` : la page
 - `data.js` : tout le contenu du wiki (généré depuis le mod)
 - `img/` : les photos et les icônes des objets
+ 
