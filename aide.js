@@ -10,13 +10,20 @@
   const ressources = debut && debut.p.find((p) => p.t === 'Ressources');
   const blocs = ressources ? ressources.b.slice(1).map((b) => b.slice()) : [];
 
-  // l'uranium (page Le nucléaire) n'était pas dans le tableau des minerais de la Terre
-  const uranium = ['minerai', 'hoteldesventes:minerai_uranium', 'Uranium', 'x', 'x', 'pc',
-    'Pioche en fer · entre Y −60 et Y −8', 'Minerai → combustible des centrales nucléaires (voir Énergie › Le nucléaire)'];
-  if (!blocs.some((b) => b[0] === 'minerai' && b[1] === uranium[1])) {
-    const apres = blocs.findIndex((b) => b[0] === 'minerai' && b[1] === 'hoteldesventes:minerai_bauxite');
-    blocs.splice(apres >= 0 ? apres + 1 : blocs.length, 0, uranium);
-  }
+  // minerais ajoutés par le serveur qui manquaient au tableau de la Terre
+  // (l'uranium vient de la page Le nucléaire, le sel du craft « Viande ou poisson salé »)
+  const ajouts = [
+    ['minerai', 'hoteldesventes:minerai_uranium', 'Uranium', 'x', 'x', 'pc',
+      'Pioche en fer · entre Y −60 et Y −8', 'Minerai → combustible des centrales nucléaires (voir Énergie › Le nucléaire)'],
+    ['minerai', 'hoteldesventes:sel', 'Sel', 'x', 'c', 'x',
+      'Pioche en bois · entre Y 30 et Y 90, sous les déserts, les badlands, les plages et la mer', 'Sel gemme → sel, pour saler la viande et le poisson (30 jours hors du frigo)'],
+  ];
+  let apres = blocs.findIndex((b) => b[0] === 'minerai' && b[1] === 'hoteldesventes:minerai_bauxite');
+  if (apres < 0) apres = blocs.length - 1;
+  ajouts.forEach((m) => {
+    if (blocs.some((b) => b[0] === 'minerai' && b[1] === m[1])) return;
+    blocs.splice(++apres, 0, m);
+  });
 
   const couches = [
     ['intro', 'Toutes les §lcouches§r et §ltous les minerais§r : ceux de Minecraft et ceux §lajoutés par le serveur§r, sur Terre, sur la Lune et sur Mars.'],
@@ -24,6 +31,7 @@
     ['li', 'Du plus haut au plus bas. Appuie sur §lF3§r pour voir ton §lY§r.'],
     ['pt', 'minecraft:emerald_ore', '§lY 232§r : Émeraude (seulement dans les montagnes), et encore du fer'],
     ['pt', 'minecraft:coal_ore', '§lY 95§r : Charbon'],
+    ['pt', 'hoteldesventes:sel', '§lY 30 à 90§r : Sel §7(ajouté)§r, sous les déserts, les badlands, les plages et la mer'],
     ['pt', 'minecraft:copper_ore', '§lY 48§r : Cuivre'],
     ['pt', 'hoteldesventes:minerai_bauxite', '§lY 40§r : Bauxite §7(ajoutée)§r, sur les parois des grottes'],
     ['pt', 'minecraft:iron_ore', '§lY 16§r : Fer'],
