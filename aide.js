@@ -41,60 +41,16 @@
     ['pt', 'minecraft:diamond_ore', '§lY −59§r : Diamant et Redstone'],
   ].concat(blocs);
 
-  // ---- Page « Énergie » : un schéma par circuit
-  const H = (n) => 'hoteldesventes:' + n;
+  // ---- Page « Énergie » : un schéma en image par énergie
   const energie = [
-    ['intro', 'Le §lschéma de chaque circuit§r : quoi relier à quoi, dans l\'ordre. Les explications complètes sont dans la catégorie §lÉnergie§r.'],
-
-    ['sec', 'Électricité : panneaux solaires'],
-    ['sch', [[H('panneau_solaire'), 'Panneaux'], [H('cable'), 'Câble'], [H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('moteur'), 'Tes machines']]],
-    ['sch', [[H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('batterie'), 'Batteries (la nuit)']]],
-    ['li', 'Un onduleur donne §l10 kW§r au plus. Câble cuivre : 18 kW, câble alu : 12 kW.'],
-
-    ['sec', 'Électricité : vendre le surplus'],
-    ['sch', [[H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('compteur'), 'Compteur']]],
-    ['li', 'Il faut une entreprise du §lsecteur Énergie§r. Payé à minuit.'],
-
-    ['sec', 'Électricité : éolienne'],
-    ['sch', [[H('eolienne'), 'Éolienne'], [H('cable_mt'), 'Câble MT'], [H('compteur'), 'Compteur']]],
-    ['attention', 'L\'éolienne se relie §luniquement§r avec du §lcâble moyenne tension§r.'],
-
-    ['sec', 'Électricité : recharger un véhicule'],
-    ['sch', [[H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('borne_recharge'), 'Borne'], [H('rover'), 'Rover']]],
-
-    ['sec', 'Eau : les 3 circuits de la centrale nucléaire'],
-    ['li', 'La §lpompe primaire§r doit toucher l\'eau et être reliée à un onduleur par un câble. Chaque circuit a ses §lpropres tuyaux§r.'],
-    ['groupe', 'Rouge : eau chaude'],
-    ['sch', [[H('coeur_reacteur'), 'Enceinte'], [H('pipeline'), '§c§lRouge'], [H('pompe_primaire'), 'Pompe primaire'], [H('pipeline'), '§c§lRouge'], [H('generateur_vapeur'), 'Générateur de vapeur']]],
-    ['groupe', 'Blanc : vapeur'],
-    ['sch', [[H('generateur_vapeur'), 'Générateur de vapeur'], [H('pipeline'), '§f§lBlanc'], [H('turbine'), 'Turbines (1 à 4)']]],
-    ['groupe', 'Bleu : eau froide'],
-    ['sch', [[H('turbine'), 'Turbines'], [H('pipeline'), '§9§lBleu'], [H('machine_tour'), 'Tour de refroidissement']]],
-
-    ['sec', 'Nucléaire : le combustible'],
-    ['sch', [[H('minerai_uranium'), 'Minerai'], [H('broyeur'), 'Broyeur'], [H('usine_conversion'), 'Conversion'], [H('centrifugeuse'), 'Centrifugeuse'], [H('usine_combustible'), 'Assemblage']]],
-    ['li', 'Chaque machine se branche à un §londuleur§r par un câble (2 kW).'],
-
-    ['sec', 'Gaz : en bouteille'],
-    ['sch', [[H('sismographe'), 'Sismographe'], [H('tete_puits'), 'Tête de puits'], [H('bouteille_gaz'), 'Bouteille'], [H('bouteille_gaz'), 'Réchaud, four, thermorégulateur']]],
-
-    ['sec', 'Gaz : gaz de ville'],
-    ['sch', [[H('station_gazoduc'), 'Poste d\'injection'], [H('pipeline'), 'Pipeline'], [H('poste_detente'), 'Poste de détente'], [H('tuyau_gaz'), 'Tuyau jaune'], [H('compteur_gaz'), 'Compteur gaz'], [H('tuyau_gaz'), 'Tuyau jaune'], [H('bouteille_gaz'), 'Tes appareils']]],
-
-    ['sec', 'Gaz : vendre son gaz'],
-    ['sch', [[H('tete_puits'), 'Tête de puits'], [H('pipeline'), 'Pipeline'], [H('poste_injection'), 'Unité de traitement'], [H('pipeline'), 'Pipeline'], [H('station_gazoduc'), 'Poste d\'injection']]],
-
-    ['sec', 'Pétrole : faire du kérosène'],
-    ['sch', [[H('pompe_petrole'), 'Pompe'], [H('baril_petrole'), 'Baril de brut'], [H('raffinerie'), 'Raffinerie (3 kW)'], [H('baril_kerosene'), 'Kérosène']]],
-
-    ['sec', 'Pétrole : vendre son brut'],
-    ['sch', [[H('pompe_petrole'), 'Pompe'], [H('pipeline'), 'Pipeline'], [H('raccord_oleoduc'), 'Raccord d\'oléoduc'], [H('pipeline'), 'Pipeline'], [H('station_oleoduc'), 'Terminal pétrolier']]],
-
-    ['sec', 'Oxygène'],
-    ['sch', [[H('bouteille_oxygene_vide'), 'Bouteille vide'], ['minecraft:coal', '+ charbon'], [H('generateur_oxygene'), 'Générateur'], [H('bouteille_oxygene'), 'Pleine']]],
-    ['sch', [[H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('pressuriseur'), 'Pressuriseur (1 kW)']]],
-    ['sch', [[H('onduleur'), 'Onduleur'], [H('cable'), 'Câble'], [H('usine_oxygene'), 'Usine d\'oxygène'], [H('pipeline'), 'Pipeline'], [H('fusee_pas_de_tir'), 'Vanne sud de la fusée']]],
+    ['img', 'schema-electricite'],
+    ['img', 'schema-gaz'],
+    ['img', 'schema-eau'],
   ];
+  // ces images contiennent du texte : elles prennent toute la largeur de la page
+  const style = document.createElement('style');
+  style.textContent = 'figure img[src*="/schema-"] { max-width:100%; border:0; }';
+  document.head.appendChild(style);
 
   W.categories.push({
     t: 'Aide', c: 'FF607D8B', i: 'minecraft:iron_pickaxe',
