@@ -62,7 +62,7 @@
       carte('3. Ton terrain', '/oclaims claim dans ton chunk : personne ne peut plus y casser.') + '</div>' +
       '<h2>Commandes utiles</h2><ul class="li">' +
       '<li><b>/menu</b> : tout le serveur au même endroit.</li><li><b>/help</b> : la liste des commandes.</li>' +
-      '<li><b>/patchnote</b> : toutes les nouveautés.</li><li><b>/hudmetier</b> : cacher ou remettre la jauge du métier.</li>' +
+      '<li><b>/patchnote</b> : toutes les nouveautés.</li>' +
       '<li><b>/register</b> puis <b>/login</b> : ton mot de passe à la première connexion.</li></ul>' +
       '<h2>Ce qui se passe tout seul</h2><ul class="li">' +
       '<li>Bulletin météo dans le chat à 11 h 50 et 19 h 50.</li><li>Les monstres sortent la nuit, de plus en plus nombreux.</li>' +
